@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>oncolo oysa | The Definitive Portfolio</title>
+    
+    <!-- ጉግል ፎንቶች (ለርዕስ እና ለጽሁፍ) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- ለአйкоኖች (icons) Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- የራስህ CSS ፋይል -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="img/perfil.jpg">
+</head>
+<body>
+
+    <!-- ገጹ ሲጫን የሚታይ Preloader -->
+    <div id="preloader">
+        <!-- እዚህ ጋር የራስህን ፎቶ ሊንክ ከኦንላይን ማስገባት ትችላለህ -->
+        <img src="img/perfil.jpg" alt="Loading Photo">
+    </div>
+
+    <!-- Header (የገጹ የላይኛው ክፍል) -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#hero" class="logo">oncolo oysa</a> <!-- YN. የሚለውን በራስህ የመጀመሪያ ፊደላት ቀይር -->
+                <ul class="nav-menu">
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#work" class="nav-link">Work</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <button id="theme-toggle" aria-label="Toggle Theme"><i class="fas fa-moon"></i></button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section (ዋና መነሻ ክፍል) -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <p class="hero-intro reveal">Hello, I'm oncolo oysa.</p> <!-- Your Name በሚለው ስምህን ሙላ -->
+                <h1 class="hero-title reveal">I craft elegant digital experiences.</h1>
+                <p class="hero-subtitle reveal">A creative developer focused on building beautiful, functional, and user-friendly web applications.</p>
+                
+                <!-- የቁልፎች (Buttons) ማስቀመጫ -->
+                <div class="hero-buttons">
+                    <a href="#contact" class="cta-button primary reveal">Let's Create Together <i class="fas fa-arrow-right"></i></a>
+                    <!-- የ CV ማውረጃ ቁልፍ -->
+                    <a href="Web_Designer_CV_Oncolo_Oysa.pdf" download class="cta-button secondary reveal">Download CV <i class="fas fa-download"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section (ስለ እኔ ክፍል) -->
+        <section id="about" class="about-section">
+            <div class="container content-grid">
+                <div class="about-image reveal">
+                    <!-- እዚህም የራስህን ፎቶ ሊንክ አስገባ -->
+                    <img src="img/about.jpg" alt="Photo of Your Name">
+                </div>
+                <div class="about-text reveal">
+                    <h2 class="section-title">My Story</h2>
+                    <p>I am a passionate full-stack developer based in Addis Ababa, with a strong focus on creating high-quality, impactful digital solutions. My journey into technology started with a simple curiosity, which has blossomed into a career dedicated to solving complex problems with clean and efficient code.</p>
+                    <p>I thrive in environments where I can blend my technical skills with creative thinking to deliver products that are not only powerful but also a joy to use. I believe in continuous learning and collaboration.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section (የክህሎቶች ክፍል) -->
+        <section id="skills" class="skills-section">
+            <div class="container">
+                <h2 class="section-title reveal">My Arsenal of Technologies</h2>
+                <div class="skills-grid">
+                    <div class="skill-card reveal"><i class="fab fa-html5"></i><h3>HTML5</h3><p>Structuring the web.</p></div>
+                    <div class="skill-card reveal"><i class="fab fa-css3-alt"></i><h3>CSS3</h3><p>Styling with precision.</p></div>
+                    <div class="skill-card reveal"><i class="fab fa-js"></i><h3>JavaScript</h3><p>Adding interactivity.</p></div>
+                    <div class="skill-card reveal"><i class="fab fa-php"></i><h3>PHP</h3><p>Powering the server-side.</p></div>
+                    <div class="skill-card reveal"><i class="fab fa-laravel"></i><h3>Laravel</h3><p>Elegant backend framework.</p></div>
+                    <div class="skill-card reveal"><i class="fab fa-github"></i><h3>GitHub</h3><p>Version control & collaboration.</p></div>
+                    <div class="skill-card reveal"><i class="fab fa-wordpress"></i><h3>WordPress</h3><p>Custom CMS solutions.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Section (የስራዎች ክፍል) -->
+        <section id="work" class="work-section">
+            <div class="container">
+                <h2 class="section-title reveal">Selected Projects</h2>
+                <div class="work-grid">
+                    <!-- ፕሮጀክት 1 -->
+                    <a href="#" class="work-item reveal">
+                        <img src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?q=80&w=1974" alt="Project 1">
+                        <div class="work-info"><h3>E-commerce Platform</h3><span>Laravel & Vue.js</span></div>
+                    </a>
+                    <!-- ፕሮጀክት 2 -->
+                    <a href="#" class="work-item reveal">
+                        <img src="https://images.unsplash.com/photo-1512295767273-b684ac7e58df?q=80&w=1974" alt="Project 2">
+                        <div class="work-info"><h3>Corporate Portfolio</h3><span>Custom WordPress Theme</span></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section (የእውቂያ ክፍል) -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2 class="section-title reveal">Let's build something amazing.</h2>
+                <p class="section-subtitle reveal">I'm currently available for freelance projects.</p>
+                <form class="contact-form reveal" action="contact.php" method="POST">
+                    <div class="form-row">
+                        <input type="text" name="name" placeholder="Full Name" required>
+                        <input type="email" name="email" placeholder="Email Address" required>
+                    </div>
+                    <textarea name="message" placeholder="Tell me about your project..." rows="7" required></textarea>
+                    <button type="submit" class="cta-button">Send Inquiry</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (የገጹ የታችኛው ክፍል) -->
+    <footer id="footer">
+        <div class="container">
+            <h3>oncolo oysa </h3>
+            <div class="social-links">
+                <a href="https://t.me/Berbero360" target="_blank" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                <a href="https://www.tiktok.com/@oryares.sebhe" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="https://github.com/oncolo" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+            <p>&copy; 2024. All rights reserved. Crafted with passion.</p>
+        </div>
+    </footer>
+</body>
+<!-- Your JavaScript file. Backend can be built with PHP. -->
+<script src="js/script.js"></script>
+</html>

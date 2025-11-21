@@ -1,0 +1,204 @@
+
+
+/* --- 01. ተለዋዋጮች እና አጠቃላይ ስታይሎች --- */
+:root {
+    --font-heading: 'Playfair Display', serif; /* ለርዕሶች የሚሆን ፎንት */
+    --font-body: 'Inter', sans-serif; /* ለዋና ጽሁፎች የሚሆን ፎንት */
+    --transition-fast: all 0.2s ease-in-out; /* ፈጣን የሽግግር ፍጥነት */
+    --transition-med: all 0.4s ease-in-out; /* መካከለኛ የሽግግር ፍጥነት */
+}
+/* የቀን ገጽታ (Light Theme) ቀለሞች */
+.light {
+    --bg-color: #fdfdfd; /* የጀርባ ቀለም */
+    --text-primary: #111; /* ዋና የጽሁፍ ቀለም */
+    --text-secondary: #555; /* ሁለተኛ የጽሁፍ ቀለም */
+    --accent-primary: #0077ff; /* ዋና የማድመቂያ ቀለም */
+    --accent-secondary: #0055b3; /* ሁለተኛ የማድመቂያ ቀለም */
+    --card-bg: #ffffff; /* የካርዶች ጀርባ ቀለም */
+    --border-color: #e5e5e5; /* የጠርዝ ቀለም */
+    --shadow-color: rgba(0, 0, 0, 0.05); /* የጥላ ቀለም */
+    --bg-image-opacity: 0.8; /* የጀርባ ምስል ግልጽነት */
+}
+/* የማታ ገጽታ (Dark Theme) ቀለሞች */
+.dark {
+    --bg-color: #111111;
+    --text-primary: #f0f0f0;
+    --text-secondary: #aaa;
+    --accent-primary: #00aaff;
+    --accent-secondary: #0077ff;
+    --card-bg: #1a1a1a;
+    --border-color: #333;
+    --shadow-color: rgba(0, 0, 0, 0.2);
+    --bg-image-opacity: 0.95;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; /* ስሙዝ ስክሮሊንግ */ }
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased; /* ለስላሳ ፎንቶች */
+    transition: var(--transition-med);
+    /* የኦንላይን ጀርባ ምስል */
+    background-image: linear-gradient(rgba(255, 255, 255, var(--bg-image-opacity)), rgba(255, 255, 255, var(--bg-image-opacity))), url('https://www.transparenttextures.com/patterns/gplay.png');
+}
+.dark body {
+    background-image: linear-gradient(rgba(0, 0, 0, var(--bg-image-opacity)), rgba(0, 0, 0, var(--bg-image-opacity))), url('https://www.transparenttextures.com/patterns/gplay.png');
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; }
+a { color: var(--accent-primary); text-decoration: none; transition: var(--transition-fast); }
+a:hover { color: var(--accent-secondary); }
+p { margin-bottom: 1rem; color: var(--text-secondary); }
+.section-title { font-size: 3rem; margin-bottom: 1rem; }
+.section-title, .section-subtitle { text-align: center; }
+.section-subtitle { max-width: 600px; margin: 0 auto 4rem auto; color: var(--text-secondary); }
+
+/* --- 02. ብጁ ስክሮልባር --- */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-color); }
+::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 10px; border: 2px solid var(--bg-color); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-secondary); }
+
+/* --- 03. Preloader (ገጽ ሲጫን) --- */
+#preloader { position: fixed; inset: 0; background: var(--bg-color); z-index: 9999; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease-out, visibility 0.5s ease-out; }
+#preloader.hidden { opacity: 0; visibility: hidden; }
+#preloader img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; animation: pulse 1.5s infinite ease-in-out; }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.8; } }
+
+/* --- 04. Header እና Navigation (የላይኛው ክፍል) --- */
+#header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; transition: var(--transition-med); padding: 1.5rem 0; }
+#header.scrolled { background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 2px 20px var(--shadow-color); padding: 1rem 0; }
+.dark #header.scrolled { background: rgba(17,17,17,0.8); }
+nav { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.8rem; font-weight: 700; letter-spacing: -1px; }
+.nav-menu { display: flex; align-items: center; list-style: none; }
+.nav-link { color: var(--text-primary); margin: 0 1.5rem; font-weight: 500; position: relative; }
+.nav-link::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--accent-primary); transition: var(--transition-fast); }
+.nav-link:hover::after { width: 100%; }
+#theme-toggle { background: transparent; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-primary); margin-left: 1.5rem; }
+#theme-toggle:hover { color: var(--accent-primary); }
+
+/* --- 05. Hero Section (ዋና መነሻ ክፍል) --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1500&q=80'); /* ICT/code themed image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    z-index: 1;
+}
+.hero-intro { color: var(--accent-primary); font-weight: 500; margin-bottom: 1rem; }
+.hero-title { font-size: 4.5rem; line-height: 1.1; margin-bottom: 1.5rem; background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-subtitle { font-size: 1.2rem; max-width: 700px; margin: 0 auto 2.5rem auto; }
+
+/* የ CV ቁልፍን ጨምሮ ለቁልፎች ማስቀመጫ */
+.hero-buttons { display: flex; justify-content: center; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.cta-button { padding: 1rem 2.5rem; border-radius: 50px; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; transition: var(--transition-med); }
+/* ዋና ቁልፍ (Primary Button) */
+.cta-button.primary { background: var(--accent-primary); color: #fff; box-shadow: 0 5px 15px rgba(0,119,255,0.2); }
+.cta-button.primary:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,119,255,0.3); background: var(--accent-secondary); }
+/* ሁለተኛ ቁልፍ (Secondary Button) - ለ CV */
+.cta-button.secondary { background: transparent; color: var(--accent-primary); border: 2px solid var(--accent-primary); }
+.cta-button.secondary:hover { background: var(--accent-primary); color: #fff; transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,119,255,0.2); }
+
+/* --- 06. About Section (ስለ እኔ ክፍል) --- */
+.about-section { padding: 8rem 0; background-color: var(--card-bg); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+.content-grid { display: grid; grid-template-columns: 1fr 1.5fr; align-items: center; gap: 4rem; }
+.about-image img { width: 100%; border-radius: 1rem; box-shadow: 0 15px 30px var(--shadow-color); }
+.about-text .section-title { text-align: left; }
+
+/* ... (ሌሎቹ CSS ክፍሎች ልክ እንደበፊቱ ይቀጥላሉ) ... */
+.skills-section { padding: 8rem 0; }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+.skill-card { background: var(--card-bg); padding: 2.5rem; border: 1px solid var(--border-color); border-radius: 1rem; text-align: center; transition: var(--transition-med); }
+.skill-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px var(--shadow-color); border-color: var(--accent-primary); }
+.skill-card i { font-size: 3rem; color: var(--accent-primary); margin-bottom: 1rem; }
+.skill-card h3 { font-family: var(--font-body); font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; }
+.work-section { padding: 8rem 0; background-color: var(--card-bg); border-top: 1px solid var(--border-color); }
+.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.work-item { position: relative; overflow: hidden; border-radius: 1rem; box-shadow: 0 10px 30px var(--shadow-color); }
+.work-item img { width: 100%; display: block; transition: transform 0.6s ease; }
+.work-item:hover img { transform: scale(1.1); }
+.work-info { position: absolute; bottom: 0; left: 0; width: 100%; padding: 2rem; background: linear-gradient(to top, rgba(0,0,0,0.8) 20%, transparent); color: #fff; transform: translateY(100%); opacity: 0; transition: all 0.5s ease; }
+.work-item:hover .work-info { transform: translateY(0); opacity: 1; }
+.work-info h3 { font-family: var(--font-heading); font-size: 1.8rem; }
+.contact-section { padding: 8rem 0; }
+.contact-form { max-width: 800px; margin: 0 auto; }
+.form-row { display: flex; gap: 2rem; margin-bottom: 2rem; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 1rem; border: 1px solid var(--border-color); background: var(--card-bg); border-radius: 0.5rem; color: var(--text-primary); font-family: var(--font-body); font-size: 1rem; transition: var(--transition-fast); }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(0,119,255,0.2); }
+.contact-form textarea { resize: vertical; margin-bottom: 2rem; }
+.contact-form .cta-button { width: 100%; border: none; }
+#footer { background: var(--card-bg); padding: 4rem 0; text-align: center; border-top: 1px solid var(--border-color); }
+#footer h3 { font-size: 2rem; margin-bottom: 1.5rem; }
+.social-links a { color: var(--text-secondary); margin: 0 1rem; font-size: 1.5rem; }
+.social-links a:hover { color: var(--accent-primary); transform: translateY(-3px); }
+#footer p { margin-top: 1.5rem; font-size: 0.9rem; }
+.reveal { opacity: 0; transform: translateY(50px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal:nth-child(1) { transition-delay: 0.1s; }
+.reveal:nth-child(2) { transition-delay: 0.2s; }
+.reveal:nth-child(3) { transition-delay: 0.3s; }
+.reveal:nth-child(4) { transition-delay: 0.4s; }
+.reveal:nth-child(5) { transition-delay: 0.5s; }
+@media (max-width: 992px) {
+    .content-grid { grid-template-columns: 1fr; }
+    .about-image { max-width: 400px; margin: 0 auto 2rem auto; }
+    .about-text .section-title { text-align: center; }
+    .hero-title { font-size: 3.5rem; }
+}
+@media (max-width: 768px) {
+    .nav-menu { display: none; }
+    .hero-title { font-size: 2.5rem; }
+    .work-grid { grid-template-columns: 1fr; }
+    .form-row { flex-direction: column; gap: 2rem; }
+}
+    /* --- Responsive Design for All Devices --- */
+
+    /* Mobile devices (max-width: 600px) */
+    @media (max-width: 600px) {
+        body {
+            font-size: 16px;
+            padding: 10px;
+        }
+        header, nav, .hero, .about, .skills, .work, .contact, footer {
+            padding: 10px 0;
+        }
+        .container {
+            width: 100%;
+            padding: 0 5px;
+        }
+    }
+
+    /* Tablets (min-width: 601px) and (max-width: 1024px) */
+    @media (min-width: 601px) and (max-width: 1024px) {
+        body {
+            font-size: 18px;
+            padding: 20px;
+        }
+        .container {
+            width: 90%;
+            padding: 0 10px;
+        }
+    }
+
+    /* Desktops (min-width: 1025px) */
+    @media (min-width: 1025px) {
+        body {
+            font-size: 20px;
+            padding: 30px;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+    }
